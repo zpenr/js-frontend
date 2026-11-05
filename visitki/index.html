@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <script src="index.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="page">
+        <section class="panel">
+            <h1 class="panel-title">Конструктор визиток</h1>
+
+            <form id="visitka-form">
+                <div class="editor-grid">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="office">Наименование организации</label>
+                            <input type="text" name="office" id="office" class="text_input" value='ООО "Ориентир"' placeholder='ООО "Ориентир"'>
+                        </div>
+
+                        <div class="field field--swatches">
+                            <label for="name">Фамилия, имя, отчество</label>
+                            <input type="text" name="name" id="name" class="text_input" value="Фёдоров Иван Семенович" placeholder="Фёдоров Иван Семенович">
+
+                            <div class="swatches" role="radiogroup">
+                                <label class="swatch" style="--swatch: #202020">
+                                    <input type="radio" name="name_color" value="#202020" checked>
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #3f88e8">
+                                    <input type="radio" name="name_color" value="#3f88e8">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #e83f56">
+                                    <input type="radio" name="name_color" value="#e83f56">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #097a14">
+                                    <input type="radio" name="name_color" value="#097a14">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #dca40a">
+                                    <input type="radio" name="name_color" value="#dca40a">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #dc0ad5">
+                                    <input type="radio" name="name_color" value="#dc0ad5">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field field--swatches field--swatches-text">
+                            <label for="job_title">Должность</label>
+                            <input type="text" name="job_title" id="job_title" class="text_input" value="Менеджер по развитию" placeholder="Менеджер по развитию">
+
+                            <div class="swatches" role="radiogroup">
+                                <label class="swatch" style="--swatch: #474747">
+                                    <input type="radio" name="text_color" value="#474747" checked>
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #202020">
+                                    <input type="radio" name="text_color" value="#202020" >
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #636363">
+                                    <input type="radio" name="text_color" value="#636363">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #9e9e9e">
+                                    <input type="radio" name="text_color" value="#9e9e9e">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #bbbbbb">
+                                    <input type="radio" name="text_color" value="#bbbbbb">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                                <label class="swatch" style="--swatch: #e3e3e3">
+                                    <input type="radio" name="text_color" value="#e3e3e3">
+                                    <span class="swatch-dot"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field field--phone">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" name="phone-1" id="phone-1" class="text_input" value="8 (999) 123-45-67" placeholder="8 (999) 123-45-67">
+
+                            <button type="button" class="add-phone" id="add-phone" value="1">
+                                <svg viewBox="0 0 17.11 17.11" aria-hidden="true">
+                                    <rect width="17.11" height="17.11" rx="3" fill="currentColor"/>
+                                    <path d="M8.56 4.6v7.9M4.6 8.56h7.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Добавить еще один телефон</span>
+                            </button>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">E-mail</label>
+                            <input type="email" name="email" id="email" class="text_input" value="fedorov.is@orientir.org" placeholder="fedorov.is@orientir.org">
+                        </div>
+
+                        <div class="field">
+                            <label for="adress">Адрес</label>
+                            <input type="text" name="adress" id="adress" class="text_input" value="Иркутск, Байкальская, 421, оф. 12" placeholder="Иркутск, Байкальская, 421, оф. 12">
+                        </div>
+
+                        <button type="submit" class="btn_submit">Применить</button>
+                    </div>
+
+                    <div class="options">
+                        <div class="option-row">
+                            <div class="option-group" role="group" aria-label="Выравнивание имени">
+                                <button type="button" onclick="change_align(this,'visit-name')" value="left" class="option" aria-label="По левому краю">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect y="12.0610" width="18.6945" height="2.7137" rx="0.6785"/>
+                                            <rect y="8.0658" width="14.6993" height="2.7137" rx="0.6785"/>
+                                            <rect y="4.0706" width="17.4130" height="2.7137" rx="0.6785"/>
+                                            <rect y="0" width="13.3424" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                                <button type="button" onclick="change_align(this,'visit-name')" value="center" class="option is-active" aria-label="По центру">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect width="18.6945" y="12.0610" height="2.7137" rx="0.6785"/>
+                                            <rect x="3.9951" y="8.0658" width="10.7041" height="2.7137" rx="0.6785"/>
+                                            <rect x="1.2814" y="4.0706" width="16.0562" height="2.7137" rx="0.6785"/>
+                                            <rect x="5.2766" y="0" width="8.0657" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                                <button type="button" onclick="change_align(this,'visit-name')" value="right" class="option" aria-label="По правому краю">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect y="12.0610" width="18.6945" height="2.7137" rx="0.6785"/>
+                                            <rect x="3.9952" y="8.0658" width="14.6992" height="2.7137" rx="0.6785"/>
+                                            <rect x="1.2815" y="4.0706" width="17.4130" height="2.7137" rx="0.6785"/>
+                                            <rect x="5.3521" y="0" width="13.3424" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="option-group" role="group" aria-label="Размер шрифта имени">
+                                <button type="button" onclick="change_size(this,'visit-name')" class="option" value="24px">24px</button>
+                                <button type="button" onclick="change_size(this,'visit-name')" class="option is-active" value="26px">26px</button>
+                                <button type="button" onclick="change_size(this,'visit-name')" class="option" value="28px">28px</button>
+                            </div>
+                        </div>
+
+                        <div class="option-row">
+                            <div class="option-group" role="group" aria-label="Выравнивание должности">
+                                <button type="button" onclick="change_align(this,'visit-work')" value="left" class="option" aria-label="По левому краю">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect y="12.0610" width="18.6945" height="2.7137" rx="0.6785"/>
+                                            <rect y="8.0658" width="14.6993" height="2.7137" rx="0.6785"/>
+                                            <rect y="4.0706" width="17.4130" height="2.7137" rx="0.6785"/>
+                                            <rect y="0" width="13.3424" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                                <button type="button" onclick="change_align(this,'visit-work')" value="center" class="option is-active" aria-label="По центру">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect width="18.6945" y="12.0610" height="2.7137" rx="0.6785"/>
+                                            <rect x="3.9951" y="8.0658" width="10.7041" height="2.7137" rx="0.6785"/>
+                                            <rect x="1.2814" y="4.0706" width="16.0562" height="2.7137" rx="0.6785"/>
+                                            <rect x="5.2766" y="0" width="8.0657" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                                <button type="button" onclick="change_align(this,'visit-work')" value="right" class="option" aria-label="По правому краю">
+                                    <svg viewBox="0 0 18.6945 14.7747" aria-hidden="true">
+                                        <g fill="#000">
+                                            <rect y="12.0610" width="18.6945" height="2.7137" rx="0.6785"/>
+                                            <rect x="3.9952" y="8.0658" width="14.6992" height="2.7137" rx="0.6785"/>
+                                            <rect x="1.2815" y="4.0706" width="17.4130" height="2.7137" rx="0.6785"/>
+                                            <rect x="5.3521" y="0" width="13.3424" height="2.7137" rx="0.6785"/>
+                                        </g>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="option-group" role="group" aria-label="Размер шрифта должности">
+                                <button type="button" onclick="change_size(this,'visit-work')" class="option" value="14px">14px</button>
+                                <button type="button" onclick="change_size(this,'visit-work')" class="option is-active" value="16px">16px</button>
+                                <button type="button" onclick="change_size(this,'visit-work')" class="option" value="18px">18px</button>
+                            </div>
+                        </div>
+
+                        <label class="checkbox checkbox--email">
+                            <input onchange="change_visible(this, 'visit-email')" type="checkbox" class="is_visible" id="email_visible" name="email_visible" checked>
+                            <span class="checkbox-box" aria-hidden="true"></span>
+                            <span>Отображать</span>
+                        </label>
+
+                        <label class="checkbox checkbox--adress">
+                            <input  onchange="change_visible(this, 'visit-adress')" type="checkbox" class="is_visible" id="adress_visible" name="adress_visible" checked>
+                            <span  class="checkbox-box" aria-hidden="true"></span>
+                            <span>Отображать</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <article class="visit">
+            <p id="visit-office" class="visit-org">ООО "Ориентир"</p>
+            <h2 id="visit-name" class="visit-name">Фёдоров Иван Семенович</h2>
+            <p id="visit-work" class="visit-job">Менеджер по развитию</p>
+
+            <div class="visit-contacts">
+                <p id="visit-phone-1">8 (999) 123-45-67</p>
+                <p id="visit-email">fedorov.is@orientir.org</p>
+                <p id="visit-adress">Иркутск, Байкальская, 421, оф. 12</p>
+            </div>
+        </article>
+    </div>
+</body>
+</html>

@@ -1,0 +1,383 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: silver;
+    color: #202020;
+    font-family: "Roboto", Arial, sans-serif;
+}
+
+.page {
+    display: flex;
+    align-items: flex-start;
+    gap: 65px;
+    min-height: 100vh;
+    padding-left: calc(50% - 570px);
+}
+
+.panel {
+    flex: 0 0 570px;
+    width: 570px;
+    min-height: 100vh;
+    padding: 32px 0 40px 15px;
+    background: #fff;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.16);
+}
+
+.panel-title {
+    margin: 0 0 31px;
+    color: #707070;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+#visitka-form {
+    margin: 0;
+}
+
+.editor-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.fields {
+    flex: 0 0 255px;
+    width: 255px;
+}
+
+.field > label {
+    display: block;
+    margin-bottom: 5px;
+    color: #707070;
+    font-size: 14px;
+    line-height: 17px;
+}
+
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="email"] {
+    display: block;
+    width: 255px;
+    height: 24px;
+    margin: 0 0 15px;
+    padding: 0 4px;
+    border: 1px solid rgba(170, 170, 170, 0.75);
+    border-radius: 2px;
+    outline: none;
+    background: #fff;
+    color: #202020;
+    font: 400 14px/22px "Roboto", Arial, sans-serif;
+}
+
+.field input[type="text"]:focus,
+.field input[type="tel"]:focus,
+.field input[type="email"]:focus {
+    border-color: #3f88e8;
+}
+
+.field--swatches > input,
+.field--phone > input {
+    margin-bottom: 0;
+}
+
+.field--phone > input:not(:last-of-type) {
+    margin-bottom: 10px;
+}
+
+.swatches {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0 18px;
+}
+
+.field--swatches-text .swatches {
+    margin-bottom: 21px;
+}
+
+.swatch {
+    position: relative;
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.swatch input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.swatch-dot {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border: 12px solid var(--swatch);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.swatch input:checked + .swatch-dot {
+    border-width: 7px;
+}
+
+.swatch:focus-within .swatch-dot {
+    outline: 2px solid #3f88e8;
+    outline-offset: 2px;
+}
+
+.add-phone {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 17.1px;
+    margin: 13px 0 15px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #707070;
+    font: 400 12px/14px "Roboto", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.add-phone svg {
+    display: block;
+    width: 17.1px;
+    height: 17.1px;
+}
+
+.btn_submit {
+    display: block;
+    width: 126px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    background: #3f88e8;
+    color: #fff;
+    font: 400 14px/32px "Roboto", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.options {
+    display: flex;
+    flex: 0 0 224px;
+    flex-direction: column;
+    width: 224px;
+}
+
+.option-row {
+    display: flex;
+    gap: 12px;
+    height: 24px;
+}
+
+.option-row:first-child {
+    margin-top: 83px;
+}
+
+.option-row:nth-child(2) {
+    margin-top: 74px;
+}
+
+.option-group {
+    display: flex;
+    width: 106px;
+    height: 24px;
+    padding: 0 1px;
+    border: 1px solid rgba(170, 170, 170, 0.75);
+    border-radius: 2px;
+    background: #fff;
+}
+
+.option {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #202020;
+    font: 400 12px/1 "Roboto", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.option.is-active {
+    background: #d9d9d9;
+}
+
+.option svg {
+    display: block;
+    width: 18.69px;
+    height: 14.77px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #707070;
+    font: 400 12px/14px "Roboto", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.checkbox--email {
+    margin-top: 171.8px;
+}
+
+.checkbox--adress {
+    margin-top: 43.9px;
+}
+
+.checkbox input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.checkbox-box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 17.1px;
+    height: 17.1px;
+    border-radius: 3px;
+    background: #707070;
+}
+
+.checkbox-box::after {
+    position: absolute;
+    top: 2.5px;
+    left: 5px;
+    width: 7px;
+    height: 4px;
+    border-bottom: 2px solid #fff;
+    border-left: 2px solid #fff;
+    content: "";
+    transform: rotate(-45deg);
+}
+
+.checkbox input:not(:checked) + .checkbox-box {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px #707070;
+}
+
+.checkbox input:not(:checked) + .checkbox-box::after {
+    display: none;
+}
+
+.checkbox:focus-within .checkbox-box {
+    outline: 2px solid #3f88e8;
+    outline-offset: 2px;
+}
+
+.visit {
+    position: relative;
+    flex: 0 0 445px;
+    width: 445px;
+    height: 268px;
+    margin-top: 78px;
+    border: 1px solid rgba(112, 112, 112, 0.66);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.16);
+}
+
+.visit-org {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: #202020;
+    font: 400 10px/13px "Roboto", Arial, sans-serif;
+    text-align: center;
+}
+
+.visit-name {
+    position: absolute;
+    top: 67px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: #202020;
+    font: 700 26px/32px "Roboto", Arial, sans-serif;
+    text-align: center;
+}
+
+.visit-job {
+    position: absolute;
+    top: 107px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: #474747;
+    font: 400 14px/17px "Roboto", Arial, sans-serif;
+    text-align: center;
+}
+
+.visit-contacts {
+    position: absolute;
+    top: 144px;
+    left: 50%;
+    margin: 0;
+    color: #202020;
+    font: 400 12px/14px "Roboto", Arial, sans-serif;
+}
+
+.visit-contacts p {
+    margin: 0 0 10px;
+}
+
+@media (max-width: 1140px) {
+    .page {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .panel {
+        flex: none;
+        width: min(570px, 100%);
+        min-height: auto;
+        padding: 32px 15px 40px;
+    }
+
+    .visit {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 620px) {
+    .editor-grid {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .options {
+        flex-basis: auto;
+        width: 255px;
+    }
+
+    .option-row:first-child,
+    .option-row:nth-child(2),
+    .checkbox--email,
+    .checkbox--adress {
+        margin-top: 20px;
+    }
+}
