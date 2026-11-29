@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <title>Список задач</title>
+</head>
+<body>
+    <main class="todo-app">
+        <section class="todo-app__list">
+            <header class="todo-app__header">
+                <h1 class="todo-app__title">Список задач</h1>
+                <label class="todo-app__add" for="task-name">
+                    <span class="todo-app__add-icon" aria-hidden="true"></span>
+                    Добавить
+                </label>
+            </header>
+            <ul class="todo-list" data-view="list">
+                <li class="todo-list__item">
+                    <input type="checkbox" class="todo-list__item__pass" name="pass">
+                    <span class="todo-list__item__priority">⚡</span>
+                    <p class="todo-list__item__name">Задача 1</p>
+                    <button type="button" class="todo-list__item__editbtn">edit</button>
+                    <button type="button" class="todo-list__item__delbtn">delete</button>
+                </li>
+                <li class="todo-list__item todo-list__item_done">
+                    <input type="checkbox" class="todo-list__item__pass" name="pass" checked>
+                    <span class="todo-list__item__priority">⚡</span>
+                    <p class="todo-list__item__name">Задача 2</p>
+                    <button type="button" class="todo-list__item__editbtn">edit</button>
+                    <button type="button" class="todo-list__item__delbtn">delete</button>
+                </li>
+                <li class="todo-list__item">
+                    <input type="checkbox" class="todo-list__item__pass" name="pass">
+                    <p class="todo-list__item__name">Задача 3</p>
+                    <button type="button" class="todo-list__item__editbtn">edit</button>
+                    <button type="button" class="todo-list__item__delbtn">delete</button>
+                </li>
+            </ul>
+        </section>
+        <aside class="todo-app__form invisible">
+            <form class="todo-app__card">
+                <h2 class="todo-app__card-title">Карточка задачи</h2>
+                <label class="todo-app__label" for="task-name">Задача</label>
+                <input class="todo-app__input" id="task-name" type="text" name="name" placeholder="Описание задачи">
+                <label class="todo-app__priority">
+                    <input type="checkbox" class="todo-app__form__priority" name="priority">
+                    <span class="todo-app__priority-text">Высокий приоритет</span>
+                    <span class="task-card__bolt" aria-hidden="true">⚡</span>
+                </label>
+                <div class="todo-app__actions">
+                    <button type="submit" data-add-text="Создать" data-edit-text="Сохранить">Создать</button>
+                    <button type="reset" class="invisible">Отменить</button>
+                </div>
+            </form>
+        </aside>
+    </main>
+</body>
+<script src="script.js"></script>
+</html>
