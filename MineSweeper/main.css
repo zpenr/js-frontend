@@ -1,0 +1,88 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #ddd;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.minesweeper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.minesweeper__header {
+    display: contents;
+}
+
+.minesweeper__heading {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.minesweeper__title {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.minesweeper__info {
+    margin: 0 0 10px;
+}
+
+.minesweeper__board {
+    --cell: 32px;
+    order: 2;
+    display: inline-grid;
+    grid-template-columns: repeat(12, var(--cell));
+    gap: 2px;
+    outline: none;
+}
+
+.minesweeper__cell {
+    width: var(--cell);
+    height: var(--cell);
+    padding: 0;
+    border: 1px solid #999;
+    background: #c8c8c8;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.minesweeper__cell_open {
+    background: #f2f2f2;
+    cursor: default;
+}
+
+.minesweeper__cell_flag {
+    background: #ffe9a8;
+}
+
+.minesweeper__cell_mine {
+    background: #ffb3b3;
+}
+
+.minesweeper__cell_exploded {
+    background: #ff4d4d;
+}
+
+.minesweeper__cell_cursor {
+    outline: 3px solid #0044ff;
+    outline-offset: -3px;
+}
+
+.minesweeper__restart {
+    order: 3;
+    margin-top: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
