@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пазл</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+        <main class="game">
+            <div class="workspace">
+                <section class="side" aria-labelledby="pieces-title">
+                    <h2 class="side__title" id="pieces-title">Кусочки <span class="badge">54</span></h2>
+                    <div class="tray-frame">
+                        <div class="tray" id="tray" role="group" aria-label="Разбросанные кусочки пазла"></div>
+                    </div>
+                </section>
+
+                <section class="side" aria-labelledby="board-title">
+                    <h2 class="side__title" id="board-title">Полотно</h2>
+                    <div class="board-frame">
+                        <div class="board" id="board" role="group" aria-label="Игровое поле 9 на 6"></div>
+                    </div>
+                </section>
+            </div>
+
+            </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

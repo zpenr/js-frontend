@@ -1,0 +1,227 @@
+
+:root {
+    --picture: url("assets/puzzle.jpg");
+    --tile: min(50px, calc((100vw - 76px) / 9));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 24px 40px;
+    color: #222;
+    background: #f2efe9;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+button {
+    font: inherit;
+}
+
+.game {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.workspace {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+}
+
+.side {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.side__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #2d6a61;
+    background: #e2ebe8;
+    font-size: 12px;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.tray-frame,
+.board-frame {
+    padding: 10px;
+    border: 1px solid #d4cec3;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.tray-frame {
+    position: relative;
+}
+
+.tray {
+    display: grid;
+    grid-template-columns: repeat(9, var(--tile));
+    grid-template-rows: repeat(6, var(--tile));
+    gap: 4px;
+    width: max-content;
+}
+
+.tray-frame--empty .tray {
+    visibility: hidden;
+}
+
+.tray-frame--empty::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #2d6a61;
+    font-size: 17px;
+    text-align: center;
+    content: "Все кусочки на полотне";
+}
+
+.piece {
+    width: var(--tile);
+    height: var(--tile);
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background-color: #ddd;
+    background-image: var(--picture);
+    background-repeat: no-repeat;
+    background-size: 900% 600%;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.piece[hidden] {
+    display: none;
+}
+
+.piece:hover {
+    position: relative;
+    z-index: 2;
+    outline: 2px solid #555;
+    outline-offset: 1px;
+}
+
+.piece--selected,
+.piece--selected:hover {
+    position: relative;
+    z-index: 3;
+    outline: 3px solid #e07030;
+    outline-offset: 2px;
+}
+
+.piece--dragging {
+    opacity: 0.3;
+}
+
+.piece--wrong {
+    outline: 2px solid #c0392b;
+}
+
+.drag-ghost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-image: var(--picture);
+    background-repeat: no-repeat;
+    background-size: 900% 600%;
+    outline: 2px solid #222;
+    outline-offset: 2px;
+    pointer-events: none;
+}
+
+.board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(9, var(--tile));
+    grid-template-rows: repeat(6, var(--tile));
+    width: calc(var(--tile) * 9);
+    height: calc(var(--tile) * 6);
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--picture) center / 100% 100% no-repeat #ddd;
+}
+
+.board::before {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.78);
+    pointer-events: none;
+    content: "";
+}
+
+.cell {
+    position: relative;
+    z-index: 1;
+    width: var(--tile);
+    height: var(--tile);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: 900% 600%;
+    box-shadow: inset -1px -1px 0 #d5cec4;
+    cursor: pointer;
+}
+
+.cell:hover:not(.cell--filled) {
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.5);
+    outline: 2px solid #e07030;
+    outline-offset: -2px;
+}
+
+.cell--drop-target {
+    z-index: 3;
+    background-color: rgba(255, 255, 255, 0.5);
+    outline: 3px solid #e07030;
+    outline-offset: -3px;
+}
+
+.cell--wrong {
+    z-index: 3;
+    background-color: rgba(192, 57, 43, 0.25);
+    outline: 3px solid #c0392b;
+    outline-offset: -3px;
+}
+
+.cell--filled {
+    z-index: 2;
+    background-image: var(--picture);
+    cursor: default;
+}
+
+.cell:disabled {
+    opacity: 1;
+}
+
+.board--solved .cell {
+    box-shadow: none;
+}
+
+.cell:focus-visible,
+.piece:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
